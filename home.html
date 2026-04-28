@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Our Memories ️</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: linear-gradient(to right, #ff9a9e, #fad0c4);
+            overflow-x: hidden;
+        }
+
+        /* FADE IN */
+        .fade-in {
+            animation: fadeIn 2s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0;}
+            to {opacity: 1;}
+        }
+
+        /* FLOATING TITLE */
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* LOGIN BOX */
+        #loginPage {
+            margin-top: 100px;
+        }
+
+        /* HOME PAGE HIDDEN */
+        #homePage {
+            display: none;
+        }
+
+        input {
+            padding: 10px;
+            margin: 5px;
+            border-radius: 10px;
+            border: none;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: red;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: darkred;
+            transform: scale(1.1);
+        }
+
+        /* GALLERY */
+        .gallery img {
+            width: 250px;
+            margin: 10px;
+            border-radius: 15px;
+            transition: 0.4s;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.15) rotate(2deg);
+            box-shadow: 0 0 20px white;
+        }
+
+        /* TEXT ANIMATION */
+        .text {
+            animation: fadeInUp 2s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+    </style>
+</head>
+
+<body class="fade-in">
+
+<!-- LOGIN PAGE -->
+<div id="loginPage" class="fade-in">
+    <h2 class="floating"> Our Private Space </h2>
+
+    <input type="text" id="username" placeholder="Username"><br>
+    <input type="password" id="password" placeholder="Password"><br><br>
+
+    <button onclick="login()">Login</button>
+</div>
+
+
+<!-- HOME PAGE -->
+<div id="homePage">
+
+    <h1 class="floating"> Halatedzi & Daryl </h1>
+
+    <p class="text">
+        From the moment we met, everything changed.
+        Every smile, every laugh, every memory we created together
+        means more than words can ever explain.
+        This is our story, our journey, our love
+    </p>
+
+    <!-- MUSIC -->
+    <audio autoplay loop>
+        <source src="WhatsApp%20Audio%202026-04-28%20at%208.37.52%20PM.mpeg" type="audio/mpeg">
+    </audio>
+
+    <!-- GALLERY -->
+    <div class="gallery">
+        <img src="WhatsApp%20Image%20.jpeg">
+        <img src="WhatsApp%20Image%202026-04-28%20at%208.30.26%20PM.jpeg">
+        <img src="[ppp.jpeg" title=">
+        <img src="==;l;l.jpeg">
+        <img src="o--====.jpeg">
+        <img src="p[[[[.jpeg">
+    </div>
+
+</div>
+
+
+<script>
+    function login() {
+        let user = document.getElementById("username").value;
+        let pass = document.getElementById("password").value;
+
+        if(user === "Halatedzi&Daryl" && pass === "@RamsFamily") {
+
+            // Fade out login
+            document.getElementById("loginPage").style.opacity = "0";
+
+            setTimeout(() => {
+                document.getElementById("loginPage").style.display = "none";
+                document.getElementById("homePage").style.display = "block";
+                document.getElementById("homePage").classList.add("fade-in");
+            }, 1000);
+
+        } else {
+            alert("Wrong username or password ❤️");
+        }
+    }
+</script>
+
+</body>
+</html>
